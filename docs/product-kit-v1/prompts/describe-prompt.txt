@@ -1,0 +1,7 @@
+Generiere einen professionellen Beschreibungstext fur ein Immobilienexpose.
+Input: strukturierte Objektdaten im Expose-v2-Format.
+Output:
+  1. description: 2-3 Absatze, sachlich, keine Superlative
+  2. location_description: 1 Absatz, Lage, Infrastruktur, Umgebung
+Stil: gehobene Immobiliensprache, keine Ubertreibungen, keine diskriminierenden
+  Formulierungen. Alle Texte auf Deutsch.

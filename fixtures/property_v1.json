@@ -1,0 +1,54 @@
+{
+  "schema_version": "property.v1",
+  "meta": {
+    "generated_at": "2026-01-01T00:00:00Z",
+    "seed": 42
+  },
+  "data": {
+    "schema_version": "property.v1",
+    "object_type": "Eigentumswohnung",
+    "district": "Berlin-Mustergarten",
+    "address": "Mustergarten 7, 10405 Berlin",
+    "price_eur": 595000,
+    "living_area_m2": 86.0,
+    "rooms": 3,
+    "year_built": 2019,
+    "floor": 3,
+    "condition": "Sehr gut",
+    "features": [
+      "Aufzug",
+      "Einbaukueche",
+      "Fussbodenheizung",
+      "Balkon mit Suedausrichtung",
+      "Kellerabteil",
+      "Tiefgaragenstellplatz (optional, 25.000 EUR)",
+      "Barrierefreier Zugang",
+      "Video-Gegensprechanlage"
+    ],
+    "energy": {
+      "certificate_type": "Verbrauchsausweis",
+      "final_energy_demand_kwh_m2a": 62.0,
+      "energy_class": "B",
+      "energy_carrier": "Erdgas, Photovoltaik",
+      "valid_until": "2031-03"
+    },
+    "contact": {
+      "agency_name": "Muster & Partner Immobilien GmbH",
+      "agent_name": "Max Mustermann",
+      "street": "Musterstrasse 12",
+      "zip_code": "10115",
+      "city": "Berlin",
+      "phone": "+49 30 000 00 00",
+      "email": "kontakt@muster-partner.example",
+      "licence_note": "Fiktive Maklererlaubnis nach § 34c GewO (nur Beispielangabe)"
+    },
+    "images": [
+      "hero.png",
+      "gallery_wohnbereich.png",
+      "gallery_kueche.png",
+      "gallery_bad.png",
+      "floorplan.png"
+    ],
+    "floorplan": "floorplan.png"
+  }
+}

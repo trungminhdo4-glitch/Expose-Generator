@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>{{OBJECT_TYPE}} in {{DISTRICT}} — Exposé</title>
+<link rel="stylesheet" href="../static/css/expose.css">
+{{BRANDING_STYLE}}
+</head>
+<body>
+
+<!-- ============ Seite 1: Titelseite ============ -->
+<section class="page cover">
+  <div class="cover-image" style="background-image: url('{{COVER_IMAGE_SRC}}');">
+    <div class="cover-overlay"></div>
+  </div>
+  <div class="cover-body">
+    <img class="logo" src="../static/images/logo.png" alt="Logo-Platzhalter">
+    <p class="cover-kicker">{{OBJECT_TYPE}}</p>
+    <h1 class="cover-title">{{TITLE}}</h1>
+    <p class="cover-address">{{ADDRESS}}</p>
+    <p class="cover-price">{{PRICE}}</p>
+    <p class="cover-sub">{{MARKETING_TYPE}} · zzgl. Erwerbsnebenkosten | Provisionsfrei (fiktives Beispiel)</p>
+  </div>
+</section>
+
+<!-- ============ Seite 2: Objektübersicht ============ -->
+<section class="page">
+  <h2 class="section-title">Objektübersicht</h2>
+  <div class="facts">
+    <div class="fact"><span class="fact-label">Kaufpreis</span><span class="fact-value">{{PRICE}}</span></div>
+    <div class="fact"><span class="fact-label">Wohnfläche</span><span class="fact-value">{{AREA}}</span></div>
+    <div class="fact"><span class="fact-label">Zimmer</span><span class="fact-value">{{ROOMS}}</span></div>
+    <div class="fact"><span class="fact-label">Baujahr</span><span class="fact-value">{{YEAR}}</span></div>
+    <div class="fact"><span class="fact-label">Etage</span><span class="fact-value">{{FLOOR}}</span></div>
+    <div class="fact"><span class="fact-label">Zustand</span><span class="fact-value">{{CONDITION}}</span></div>
+    {{PLOT_AREA_FACT}}
+  </div>
+  <div class="overview">
+    <h3>Lage</h3>
+    <p>{{LOCATION_DESCRIPTION}}</p>
+    <h3>Auf einen Blick</h3>
+    <p>Modernes Mehrfamilienhaus mit Aufzug, 3. Obergeschoss, Balkon mit Südausrichtung. Die Wohnung wird über eine bodentiefe Fensterfront natürlich belichtet und ist über einen barrierefreien Zugang erreichbar.</p>
+  </div>
+</section>
+
+<!-- ============ Seite 3: Beschreibung ============ -->
+<section class="page">
+  <h2 class="section-title">Beschreibung</h2>
+  <div class="text-block">
+    {{DESCRIPTION_BODY}}
+  </div>
+  <div class="text-block">
+    <h3>Objektzustand</h3>
+    <p>Die {{OBJECT_TYPE_LOWER}} befindet sich in {{CONDITION_LOWER}} und wurde {{YEAR}} errichtet. Die Wohnung präsentiert sich gepflegt, die technischen Anlagen sind zeitgemäß (synthetische Beispielangabe).</p>
+  </div>
+</section>
+
+<!-- ============ Seite 4: Ausstattung ============ -->
+<section class="page">
+  <h2 class="section-title">Ausstattung</h2>
+  <ul class="features">
+    {{FEATURES_LIST}}
+  </ul>
+  <div class="text-block note">
+    <p>Angaben zur Ausstattung sind synthetische Beispieldaten und ersetzen keine Objektbegehung.</p>
+  </div>
+</section>
+
+<!-- ============ Seite 5: Bildergalerie ============ -->
+<section class="page">
+  <h2 class="section-title">Bildergalerie</h2>
+  <div class="gallery">
+    {{GALLERY_ITEMS}}
+  </div>
+</section>
+
+<!-- ============ Seite 6: Energieinformationen ============ -->
+<section class="page">
+  <h2 class="section-title">Energieinformationen</h2>
+  <table class="energy">
+    <tr><th>Energieausweistyp</th><td>{{ENERGY_TYPE}}</td></tr>
+    <tr><th>Endenergiebedarf</th><td>{{ENERGY_DEMAND}} kWh/(m²·a)</td></tr>
+    <tr><th>Energieeffizienzklasse</th><td>{{ENERGY_CLASS}}</td></tr>
+    <tr><th>Wesentliche Energieträger</th><td>{{ENERGY_CARRIER}}</td></tr>
+    <tr><th>Gültig bis</th><td>{{ENERGY_VALID}}</td></tr>
+  </table>
+  <div class="energy-scale">
+    {{ENERGY_SCALE}}
+  </div>
+  <div class="text-block note">
+    <p>Energiedaten sind synthetische Beispielangaben; der Ausweis ist in dieser Form kein offizielles Dokument.</p>
+  </div>
+</section>
+
+<!-- ============ Seite 7: Grundriss ============ -->
+<section class="page">
+  <h2 class="section-title">Grundriss</h2>
+  <div class="floorplan">
+    <img src="{{FLOORPLAN_SRC}}" alt="Grundriss-Platzhalter">
+  </div>
+</section>
+
+<!-- ============ Seite 8: Kontakt & rechtlicher Hinweis ============ -->
+<section class="page">
+  <h2 class="section-title">Kontakt</h2>
+  <div class="contact-card">
+    <p class="contact-agency">{{CONTACT_AGENCY}}</p>
+    <p>{{CONTACT_AGENT}}</p>
+    <p>{{CONTACT_STREET}}</p>
+    <p>{{CONTACT_CITY}}</p>
+    <p>Tel.: {{CONTACT_PHONE}}</p>
+    <p>E-Mail: {{CONTACT_EMAIL}}</p>
+    <p class="contact-licence">{{CONTACT_LICENCE}}</p>
+  </div>
+  <h2 class="section-title small">Rechtlicher Hinweis</h2>
+  <div class="legal">
+    <p>Dieses Exposé dient ausschließlich der unverbindlichen Information und wurde mit synthetischen Beispieldaten erstellt. Sämtliche Angaben — insbesondere zu Lage, Ausstattung, Flächen und Energiewerten — sind frei erfunden und entfalten keine Rechtswirkung. Alle Bild-, Namens- und Kontaktangaben sind Platzhalter.</p>
+    <p>Es gelten ausschließlich die Angaben des notariell beurkundeten Kaufvertrags. Der Makler übernimmt keine Gewähr für die Richtigkeit und Vollständigkeit der dargestellten Informationen.</p>
+  </div>
+</section>
+
+</body>
+</html>

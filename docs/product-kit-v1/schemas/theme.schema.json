@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://expose-generator.example/schemas/theme.schema.json",
+  "title": "Expose Theme",
+  "type": "object",
+  "required": ["theme_id", "theme_version", "name", "fonts", "colors", "density"],
+  "additionalProperties": false,
+  "properties": {
+    "theme_id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "theme_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "fonts": {
+      "type": "object",
+      "required": ["display", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "display": { "type": "string" },
+        "body": { "type": "string" }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "required": ["primary", "secondary", "text", "muted", "background", "accent_bg"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "muted": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "background": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent_bg": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "density": {
+      "type": "object",
+      "required": ["normal"],
+      "additionalProperties": false,
+      "properties": {
+        "compact": { "$ref": "#/$defs/density_values" },
+        "normal": { "$ref": "#/$defs/density_values" },
+        "spacious": { "$ref": "#/$defs/density_values" }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "required": ["allowed_fields", "blocked_fields"],
+      "additionalProperties": false,
+      "properties": {
+        "allowed_fields": { "type": "array", "items": { "type": "string" } },
+        "blocked_fields": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "density_values": {
+      "type": "object",
+      "required": ["margin_top", "margin_side", "font_h1", "font_h2", "font_body_size"],
+      "additionalProperties": false,
+      "properties": {
+        "margin_top": { "type": "string", "pattern": "^[0-9]+mm$" },
+        "margin_side": { "type": "string", "pattern": "^[0-9]+mm$" },
+        "font_h1": { "type": "string" },
+        "font_h2": { "type": "string" },
+        "font_body_size": { "type": "string" }
+      }
+    }
+  }
+}

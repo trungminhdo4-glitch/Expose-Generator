@@ -1,0 +1,107 @@
+{
+  "_description": "Synthetische Fremdunterlage eines Bautragers (Simulation fur Maklertests)",
+  "_note": "KEINE echten Daten. Fremdmarke 'Bautrager Projektentwicklung GmbH' dient nur als Testplaceholder.",
+  "source": "Fremdunterlage_Neubauprojekt_Parkallee.pdf",
+  "source_material": {
+    "type": "Bautragerprospekt",
+    "brand": "Bautrager Projektentwicklung GmbH",
+    "brand_color": "#CC0000",
+    "brand_logo_hint": "BP_Logo_rot.png",
+    "pages": 12,
+    "language": "de"
+  },
+  "extracted_data": {
+    "object_type": "Eigentumswohnung",
+    "district": "Hamburg-Eimsbuttel (Fremdmarke)",
+    "address": "Parkallee 42, 20144 Hamburg",
+    "price": {
+      "amount": 720000,
+      "currency": "EUR",
+      "mode": "kauf"
+    },
+    "living_area_m2": 94.5,
+    "plot_area_m2": null,
+    "rooms": 3.5,
+    "year_built": 2024,
+    "floor": 4,
+    "condition": "Neuwertig",
+    "features": [
+      "Aufzug",
+      "Dachterrasse",
+      "Parkettboden",
+      "Fussbodenheizung",
+      "Smart-Home-System"
+    ],
+    "energy": {
+      "certificate_type": "Bedarfsausweis",
+      "final_energy_demand_kwh_m2a": 55.0,
+      "energy_class": "A",
+      "energy_carrier": "Fernwarme",
+      "valid_until": "2034-01",
+      "context": "wohngebaude"
+    },
+    "contact": {
+      "agency_name": "",
+      "agent_name": "",
+      "street": "",
+      "zip_code": "",
+      "city": "",
+      "phone": "",
+      "email": "",
+      "licence_note": ""
+    },
+    "foreign_branding_markers": [
+      "Bautrager Projektentwicklung GmbH (Seite 2, 5, 12)",
+      "BP-Logo in Kopfzeile aller Seiten",
+      "Farbschema: Rot (#CC0000) / Weiss",
+      "Projektname: 'Wohnen an der Parkallee' (Markenname)",
+      "Kontaktdaten: Bautrager Europaring 1, 20095 Hamburg"
+    ]
+  },
+  "debranded_data": {
+    "object_type": "Eigentumswohnung",
+    "district": "Hamburg-Eimsbuttel",
+    "address": "Parkallee 42, 20144 Hamburg",
+    "price": {
+      "amount": 720000,
+      "currency": "EUR",
+      "mode": "kauf"
+    },
+    "living_area_m2": 94.5,
+    "rooms": 3.5,
+    "year_built": 2024,
+    "floor": 4,
+    "condition": "Neuwertig",
+    "features": [
+      "Aufzug",
+      "Dachterrasse",
+      "Parkettboden",
+      "Fussbodenheizung",
+      "Smart-Home-System"
+    ],
+    "energy": {
+      "certificate_type": "Bedarfsausweis",
+      "final_energy_demand_kwh_m2a": 55.0,
+      "energy_class": "A",
+      "energy_carrier": "Fernwarme",
+      "valid_until": "2034-01"
+    },
+    "contact": {
+      "agency_name": "",
+      "agent_name": "",
+      "street": "",
+      "zip_code": "",
+      "city": "",
+      "phone": "",
+      "email": "",
+      "licence_note": ""
+    },
+    "branding_issues_resolved": [
+      "Bautrager Projektentwicklung GmbH -> [ENTFERNT, konfliktfrei]",
+      "BP-Logo -> [ENTFERNT, Fremdlogo]",
+      "Farbschema Rot/Weiss -> [NEUTRALISIERT, kein Konflikt mit Makler-Branding]",
+      "'Wohnen an der Parkallee' -> [VERWORFEN, Markenname]",
+      "Bautrager-Kontaktdaten -> [ENTFERNT, Makler-eigene Kontaktdaten erwartet]"
+    ]
+  }
+}

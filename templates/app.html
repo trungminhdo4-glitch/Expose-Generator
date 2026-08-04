@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expose Studio</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="topbar" role="banner">
+  <div class="topbar-start">
+    <div class="brand"><span class="brand-icon">&#9632;</span> Expose Studio</div>
+    <nav class="steps-nav" id="steps-nav" aria-label="Arbeitsschritte">
+      <button class="step-tab active" data-step="source">1. Quellen</button>
+      <span class="step-arrow">&rarr;</span>
+      <button class="step-tab" data-step="review">2. Prüfen</button>
+      <span class="step-arrow">&rarr;</span>
+      <button class="step-tab" data-step="copy">3. Texte</button>
+      <span class="step-arrow">&rarr;</span>
+      <button class="step-tab" data-step="preview">4. Export</button>
+    </nav>
+  </div>
+  <div class="topbar-end">
+    <span id="save-badge" class="badge badge-muted" title="Speicherstatus">—</span>
+    <span id="object-badge" class="badge badge-object" title="Objektart">—</span>
+  </div>
+</header>
+
+<div class="workspace" id="workspace">
+
+  <!-- ====== STEP 1: SOURCES ====== -->
+  <section class="step-panel active" id="step-source" aria-labelledby="step-source-h">
+    <div class="step-inner">
+      <h2 id="step-source-h" class="step-heading">1. Quelle wählen</h2>
+      <p class="step-desc">Wählen Sie, wie die Objektdaten bereitgestellt werden.</p>
+
+      <div class="source-grid">
+        <button class="source-card" data-source="manual" id="src-manual">
+          <span class="source-icon">&#9998;</span>
+          <span class="source-label">Manuelle Eingabe</span>
+          <span class="source-hint">Alle Felder selbst ausfüllen</span>
+        </button>
+        <button class="source-card" data-source="text" id="src-text">
+          <span class="source-icon">&#128196;</span>
+          <span class="source-label">Freitext einfügen</span>
+          <span class="source-hint">Notizen oder Exposé-Text</span>
+        </button>
+        <button class="source-card" data-source="json" id="src-json">
+          <span class="source-icon">{ }</span>
+          <span class="source-label">JSON-Daten</span>
+          <span class="source-hint">Strukturierte Objektdaten</span>
+        </button>
+        <button class="source-card" data-source="simulated_pdf" id="src-pdf">
+          <span class="source-icon">&#128214;</span>
+          <span class="source-label">Fremdunterlage</span>
+          <span class="source-hint">Simulierter Bauträger-Prospekt</span>
+        </button>
+      </div>
+
+      <div id="source-detail" class="source-detail hidden"></div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 2: REVIEW ====== -->
+  <section class="step-panel" id="step-review" aria-labelledby="step-review-h">
+    <div class="step-inner">
+      <h2 id="step-review-h" class="step-heading">2. Daten prüfen</h2>
+
+      <div id="extraction-status" class="status-bar hidden"></div>
+
+      <div class="review-layout">
+        <div class="review-fields" id="review-fields">
+          <p class="muted">Wählen Sie zuerst eine Quelle in Schritt 1.</p>
+        </div>
+        <div class="review-preview" id="review-preview">
+          <div class="mini-preview-head">
+            <span class="mini-preview-label">Vorschau</span>
+            <button class="btn btn-sm btn-ghost" id="refresh-preview-btn" type="button">Aktualisieren</button>
+          </div>
+          <iframe id="review-frame" title="Exposé-Vorschau" src="/preview/expose.html"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 3: COPY ====== -->
+  <section class="step-panel" id="step-copy" aria-labelledby="step-copy-h">
+    <div class="step-inner">
+      <h2 id="step-copy-h" class="step-heading">3. Texte &amp; Layout</h2>
+      <p class="step-desc">Erzeugen und bearbeiten Sie Textvorschläge auf Basis der bestätigten Daten.</p>
+
+      <div class="copy-slots" id="copy-slots">
+        <p class="muted">Bestätigen Sie zuerst die Objektdaten in Schritt 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STEP 4: EXPORT ====== -->
+  <section class="step-panel" id="step-preview" aria-labelledby="step-preview-h">
+    <div class="step-inner">
+      <h2 id="step-preview-h" class="step-heading">4. Vorschau &amp; Export</h2>
+
+      <div id="export-block" class="export-block">
+        <div id="export-block-reason" class="export-block-reason hidden"></div>
+        <button id="export-btn-main" class="btn btn-primary btn-lg" type="button" disabled>
+          PDF exportieren
+        </button>
+        <div id="export-result" class="export-result hidden"></div>
+      </div>
+
+      <div class="preview-full">
+        <div class="preview-head">
+          <span class="preview-head-label">Live-Vorschau</span>
+          <span id="preview-status" class="badge badge-muted">—</span>
+        </div>
+        <iframe id="preview-frame" title="Exposé-Vorschau" src="/preview/expose.html"></iframe>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Outputs (generierte Dateien)
+outputs/
+*.pdf
+*.png
+*.html
+!templates/*.html
+
+# Workspace (lokale Arbeitsstände, Sessions mit Testdaten)
+workspace/
+
+# Temporäre und Cache-Dateien
+*.tmp
+.cache/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Environment / Secrets
+.env
+*.key
+*credentials*
+*_secret*
+
+# Bundles (Git-Backups)
+bundles/
+*.bundle

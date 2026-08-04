@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://expose-generator.example/schemas/expose-v2.schema.json",
+  "title": "Expose v2 Domain Model",
+  "type": "object",
+  "required": ["schema_version", "object_id", "tenant_id", "ruleset_version", "document_variant", "blocks", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "expose.v2"
+    },
+    "object_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique object identifier"
+    },
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Owning tenant"
+    },
+    "ruleset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Compliance ruleset version (e.g. 1.0.0)"
+    },
+    "document_variant": {
+      "type": "string",
+      "enum": ["kurze_expose", "standard_expose", "premium_expose"]
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["block_id", "block_type", "order"],
+        "additionalProperties": false,
+        "properties": {
+          "block_id": { "type": "string" },
+          "block_type": {
+            "type": "string",
+            "enum": ["cover", "facts", "description", "gallery", "energy", "floorplan", "contact"]
+          },
+          "order": { "type": "integer", "minimum": 0 },
+          "version": { "type": "string" }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["theme_id", "theme_version"],
+      "additionalProperties": false,
+      "properties": {
+        "theme_id": { "type": "string" },
+        "theme_version": { "type": "string" },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "colors": { "type": "object" },
+            "fonts": { "type": "object" },
+            "density": { "type": "object" }
+          }
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["object_type", "price", "living_area_m2", "rooms", "energy", "contact"],
+      "additionalProperties": false,
+      "properties": {
+        "object_type": { "type": "string", "minLength": 1 },
+        "district": { "type": "string" },
+        "address": { "type": "string" },
+        "price": {
+          "type": "object",
+          "required": ["amount", "currency", "mode"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string", "const": "EUR" },
+            "mode": { "type": "string", "enum": ["kauf", "miete", "pacht"] }
+          }
+        },
+        "living_area_m2": { "type": "number", "minimum": 0.1 },
+        "plot_area_m2": { "type": "number", "minimum": 0 },
+        "rooms": { "type": "number", "minimum": 0.5 },
+        "year_built": { "type": "integer" },
+        "floor": { "type": "integer" },
+        "condition": { "type": "string" },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "string", "minLength": 1 },
+              "provenance": {
+                "type": "object",
+                "required": ["source", "confidence"],
+                "additionalProperties": false,
+                "properties": {
+                  "source": { "type": "string", "enum": ["manual", "manual_override", "llm_ingest", "llm_copy", "system_default"] },
+                  "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          }
+        },
+        "energy": {
+          "type": "object",
+          "required": ["certificate_type", "energy_class", "final_energy_demand_kwh_m2a"],
+          "additionalProperties": false,
+          "properties": {
+            "certificate_type": { "type": "string", "enum": ["Verbrauchsausweis", "Bedarfsausweis"] },
+            "final_energy_demand_kwh_m2a": { "type": "number", "minimum": 0.1 },
+            "energy_class": { "type": "string", "enum": ["A+", "A", "B", "C", "D", "E", "F", "G", "H"] },
+            "energy_carrier": { "type": "string" },
+            "valid_until": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+            "context": { "type": "string", "enum": ["wohngebaude", "nichtwohngebaude", "denkmal"] }
+          }
+        },
+        "contact": {
+          "type": "object",
+          "required": ["agent_name"],
+          "additionalProperties": false,
+          "properties": {
+            "agency_name": { "type": "string" },
+            "agent_name": { "type": "string", "minLength": 1 },
+            "street": { "type": "string" },
+            "zip_code": { "type": "string" },
+            "city": { "type": "string" },
+            "phone": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "licence_note": { "type": "string" },
+            "is_default": { "type": "boolean" }
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["asset_id", "order"],
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": { "type": "string", "pattern": "^asset-[a-f0-9]{8}$" },
+              "filename": { "type": "string" },
+              "is_cover": { "type": "boolean" },
+              "is_floorplan": { "type": "boolean" },
+              "visible": { "type": "boolean" },
+              "order": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ruleset_version": { "type": "string" },
+        "ruleset_status": { "type": "string", "enum": ["draft", "reviewed", "approved"] },
+        "check_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule_id", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "rule_id": { "type": "string" },
+              "status": { "type": "string", "enum": ["pass", "fail", "warning", "info"] },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ingest_source": { "type": "string" },
+        "ingest_timestamp": { "type": "string", "format": "date-time" },
+        "ingest_source_sha256": { "type": "string" },
+        "llm_model": { "type": "string" },
+        "llm_temperature": { "type": "number" }
+      }
+    }
+  }
+}

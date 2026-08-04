@@ -1,0 +1,42 @@
+rule_id,kit_severity,proposed_category,provisional_severity,required_context,legal_review_required,may_block_before_legal_approval,reason,kit_source
+COMPL-001,BLOCKER,legal_candidate,WARNING,Energieausweis-Typ Pflicht (GEG §§ 79-88),TRUE,FALSE,Blockade nur mit anwaltlicher Prufung haltbar,04-compliance-rules
+COMPL-002,BLOCKER,legal_candidate,WARNING,Energieeffizienzklasse Pflicht (EnEV § 16a),TRUE,FALSE,Klassenangabe unstrittig; BLOCKER-Level braucht Prufung,04-compliance-rules
+COMPL-003,BLOCKER,legal_candidate,WARNING,Endenergiebedarf Pflicht (EnEV § 16b),TRUE,FALSE,BLOCKER-Level ohne Prufung unhaltbar,04-compliance-rules
+COMPL-004,BLOCKER,legal_candidate,WARNING,Energietrager-Angabe (GEG),TRUE,FALSE,BLOCKER-Level ohne Prufung unhaltbar,04-compliance-rules
+COMPL-005,WARNING,product_policy,WARNING,Gultigkeitsdatum Energieausweis,TRUE,FALSE,WARNING angemessen; abgelaufener Ausweis = Warnung,04-compliance-rules
+COMPL-006,BLOCKER,product_policy,BLOCKER,Kaufpreis Pflicht (PaAngV),TRUE,FALSE,Preisangabe unstrittig; BLOCKER mit Owner-Entscheidung,04-compliance-rules
+COMPL-007,BLOCKER,product_policy,BLOCKER,Kaltmiete Pflicht (PaAngV),TRUE,FALSE,Preisangabe unstrittig; BLOCKER mit Owner-Entscheidung,04-compliance-rules
+COMPL-008,BLOCKER,product_policy,BLOCKER,Wohnflache Pflicht,TRUE,FALSE,BLOCKER mit Owner-Entscheidung,04-compliance-rules
+COMPL-009,WARNING,quality_hint,WARNING,Grundstucksflache (Haus),FALSE,FALSE,Qualitatshinweis; WARNING korrekt,04-compliance-rules
+COMPL-010,INFO,quality_hint,INFO,Nebenkostenangabe (Miete),FALSE,FALSE,Qualitatshinweis; INFO korrekt,04-compliance-rules
+COMPL-011,BLOCKER,legal_candidate,WARNING,Wesentliche Energietrager im Anzeigentext (EnEV),TRUE,FALSE,insufficient_specification: Kit spezifiziert Regel nur als Teil der EnEV-8er-Gruppe,04-compliance-rules (extrapoliert: EnEV)
+COMPL-012,WARNING,legal_candidate,WARNING,Energieeffizienzklasse im Anzeigentext (EnEV § 16a),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: EnEV)
+COMPL-013,INFO,quality_hint,INFO,Baujahr bei Energieklassen-Angabe (EnEV),FALSE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: EnEV)
+COMPL-014,WARNING,legal_candidate,WARNING,Energieausweis bei Besichtigung vorlegen (GEG § 80),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-015,BLOCKER,legal_candidate,WARNING,Energieausweisdaten im Expose (GEG § 87),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-016,WARNING,legal_candidate,WARNING,Energieverbrauchskennwert (GEG),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-017,WARNING,legal_candidate,WARNING,CO2-Emissionen bei Energieausweis (GEG),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-018,INFO,quality_hint,INFO,Energetische Modernisierungsempfehlungen (GEG),FALSE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-019,BLOCKER,legal_candidate,WARNING,Primarenergietrager-Kennzeichnung (GEG § 85),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-020,BLOCKER,legal_candidate,WARNING,Energieeffizienzklasse in Immobilienanzeige (GEG § 87),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-021,INFO,legal_candidate,INFO,Energiebedarfsausweis-Neubau-Pflicht (GEG § 83),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: GEG)
+COMPL-022,WARNING,legal_candidate,WARNING,Keine irrefuhrenden Energieangaben (UWG § 5a),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-023,WARNING,legal_candidate,WARNING,Keine irrefuhrende Wohnflachenangabe (UWG § 5),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-024,WARNING,product_policy,WARNING,Vollstandigkeit der Objektangaben (UWG),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-025,WARNING,legal_candidate,WARNING,Keine irrefuhrende Lagebeschreibung (UWG),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-026,INFO,quality_hint,INFO,Keine irrefuhrende Sternchenwerbung (UWG),FALSE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-027,WARNING,legal_candidate,WARNING,Provisionshinweis bei Verbrauchergeschaft (UWG),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: UWG)
+COMPL-028,BLOCKER,product_policy,BLOCKER,Preisangabe vollstandig inkl. Nebenkosten (PaAngV § 6),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: PAngV)
+COMPL-029,WARNING,product_policy,WARNING,Nebenkosten bei Mietpreisangabe (PaAngV),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: PAngV)
+COMPL-030,WARNING,legal_candidate,WARNING,DSGVO-konforme Datenverarbeitungshinweise,TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: DSGVO)
+COMPL-031,BLOCKER,legal_candidate,WARNING,DSGVO-konforme Einwilligung Kontaktdaten,TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: DSGVO)
+COMPL-032,WARNING,legal_candidate,WARNING,Datenschutzhinweis bei Bildverarbeitung (DSGVO),TRUE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: DSGVO)
+COMPL-033,WARNING,product_policy,WARNING,Maklererlaubnis-Hinweis (MaklerGewO § 34c),FALSE,TRUE,insufficient_specification,04-compliance-rules (extrapoliert: MaklerGewO)
+COMPL-034,INFO,quality_hint,INFO,Objektbeschreibung Mindestumfang (MaklerGewO),FALSE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: MaklerGewO)
+COMPL-035,WARNING,quality_hint,WARNING,Expose-Datum und Versionierung (MaklerGewO),FALSE,FALSE,insufficient_specification,04-compliance-rules (extrapoliert: MaklerGewO)
+COMPL-036,WARNING,debranding_integrity,WARNING,Kein fremder Markenname,FALSE,TRUE,Eindeutig bestatigtes Fremdbranding darf blockieren,04-compliance-rules
+COMPL-037,BLOCKER,legal_candidate,WARNING,Maklerimpressum Pflicht (MaklerGewO),TRUE,FALSE,BLOCKER-Level ohne Prufung unhaltbar,04-compliance-rules
+COMPL-038,BLOCKER,product_policy,BLOCKER,Kontaktdaten vollstandig,FALSE,TRUE,Im Bestand bereits BLOCKER (validate),04-compliance-rules
+COMPL-039,INFO,legal_candidate,INFO,Widerrufsbelehrung (Verbraucher),TRUE,FALSE,INFO-Level korrekt,04-compliance-rules
+COMPL-040,BLOCKER,product_policy,BLOCKER,Haftungsausschluss Platzhalter,FALSE,TRUE,Im Bestand Pflichtfeld (licence_note),04-compliance-rules
+COMPL-041,BLOCKER,legal_candidate,WARNING,DSGVO-konforme Kontaktdaten,TRUE,FALSE,BLOCKER ohne Prufung unhaltbar,04-compliance-rules

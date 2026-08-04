@@ -1,0 +1,44 @@
+{
+  "theme_id": "marin-gold-v2",
+  "theme_version": "1.0.0",
+  "name": "Marine & Gold",
+  "fonts": {
+    "display": "Georgia",
+    "body": "Segoe UI"
+  },
+  "colors": {
+    "primary": "#1F4E5F",
+    "secondary": "#C8A165",
+    "text": "#2B2B2B",
+    "muted": "#6B6B6B",
+    "background": "#FFFFFF",
+    "accent_bg": "#F4F1EA"
+  },
+  "density": {
+    "compact": {
+      "margin_top": "12mm",
+      "margin_side": "10mm",
+      "font_h1": "28pt",
+      "font_h2": "14pt",
+      "font_body_size": "8.5pt"
+    },
+    "normal": {
+      "margin_top": "16mm",
+      "margin_side": "14mm",
+      "font_h1": "34pt",
+      "font_h2": "17pt",
+      "font_body_size": "10.5pt"
+    },
+    "spacious": {
+      "margin_top": "20mm",
+      "margin_side": "18mm",
+      "font_h1": "40pt",
+      "font_h2": "20pt",
+      "font_body_size": "12pt"
+    }
+  },
+  "overrides": {
+    "allowed_fields": ["colors", "fonts", "density"],
+    "blocked_fields": ["theme_id", "theme_version", "name"]
+  }
+}
