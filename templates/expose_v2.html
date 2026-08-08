@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>{{OBJECT_TYPE}} in {{DISTRICT}} — Exposé</title>
+<link rel="stylesheet" href="../static/css/expose_v2.css">
+{{FONTS_STYLE}}
+{{BRANDING_STYLE}}
+</head>
+<body>
+
+<!-- ============ Seite 1: Cover (full bleed, dunkel) ============ -->
+<section class="page cover">
+  <div class="cover-photo" style="background-image: url('{{COVER_IMAGE_SRC}}');">
+    <div class="cover-shade"></div>
+    <header class="cover-top">
+      <div class="wordmark">{{BRAND_WORDMARK}}</div>
+      <div class="cover-loc">{{DISTRICT_UPPER}}</div>
+    </header>
+  </div>
+  <div class="cover-panel">
+    <p class="kicker">{{COVER_KICKER}}</p>
+    <h1 class="cover-title">{{TITLE}}</h1>
+    <p class="cover-subline">{{COVER_SUBLINE}}</p>
+    <hr class="rule-fill">
+    <div class="cover-facts">
+      <div class="cf"><span class="cf-label">Wohnfläche</span><span class="cf-value">{{AREA}}</span></div>
+      <div class="cf"><span class="cf-label">Zimmer</span><span class="cf-value">{{ROOMS_NUM}}</span></div>
+      <div class="cf"><span class="cf-label">Etage</span><span class="cf-value">{{FLOOR}}</span></div>
+      <div class="cf"><span class="cf-label">{{PRICE_LABEL}}</span><span class="cf-value">{{PRICE}}</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Seite 2: Objektüberblick ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Objektüberblick</span></header>
+  <p class="kicker">Objektüberblick</p>
+  <h2 class="display">{{OVERVIEW_HEADLINE}}</h2>
+  <hr class="rule-gold">
+  <p class="lede">{{OVERVIEW_LEDE}}</p>
+  <div class="rows">
+    {{OVERVIEW_ROWS}}
+  </div>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>02</span></footer>
+</section>
+
+<!-- ============ Seite 3: Das Objekt (Beschreibung) ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Das Objekt</span></header>
+  <p class="kicker">Das Objekt</p>
+  <h2 class="display">Beschreibung</h2>
+  <hr class="rule-gold">
+  <div class="body-text">
+    {{DESCRIPTION_BODY}}
+  </div>
+  <div class="figure-block">
+    {{OBJEKT_FIGURE}}
+  </div>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>03</span></footer>
+</section>
+
+<!-- ============ Seite 4: Die Lage ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Die Lage</span></header>
+  <p class="kicker">Die Lage</p>
+  <h2 class="display">{{DISTRICT}}</h2>
+  <hr class="rule-gold">
+  <div class="body-text">
+    <p>{{LOCATION_DESCRIPTION}}</p>
+  </div>
+  <div class="figure-block tall">
+    {{LAGE_FIGURE}}
+  </div>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>04</span></footer>
+</section>
+
+<!-- ============ Seite 5: Ausstattung ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Ausstattung</span></header>
+  <p class="kicker">Ausstattung &amp; Highlights</p>
+  <h2 class="display">Im Detail</h2>
+  <hr class="rule-gold">
+  <ul class="detail-list">
+    {{FEATURES_LIST}}
+  </ul>
+  <p class="note">Angaben zur Ausstattung sind synthetische Beispieldaten und ersetzen keine Objektbegehung.</p>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>05</span></footer>
+</section>
+
+<!-- ============ Seite 6: Impressionen ============ -->
+<section class="page light impressions">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Impressionen</span></header>
+  <p class="kicker">Impressionen</p>
+  {{IMPRESSION_FIGURES}}
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>06</span></footer>
+</section>
+
+<!-- ============ Seite 7: Grundriss ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Grundriss</span></header>
+  <p class="kicker">Grundrisse</p>
+  <h2 class="display">Aufteilung</h2>
+  <hr class="rule-gold">
+  <div class="floorplan-frame">
+    <img src="{{FLOORPLAN_SRC}}" alt="Grundriss">
+  </div>
+  <p class="note">Grundrisse schematisch, nicht maßstabsgetreu. Dargestellte Möblierung ist ein Einrichtungsvorschlag und nicht Gegenstand des Kaufs.</p>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>07</span></footer>
+</section>
+
+<!-- ============ Seite 8: Energie & Provision ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Energie &amp; Provision</span></header>
+  <p class="kicker">Energiedaten</p>
+  <h2 class="display">Energie</h2>
+  <hr class="rule-gold">
+  <div class="rows">
+    <div class="row"><span class="row-label">Energieausweistyp</span><span class="row-value">{{ENERGY_TYPE}}</span></div>
+    <div class="row"><span class="row-label">{{ENERGY_VALUE_LABEL}}</span><span class="row-value">{{ENERGY_DEMAND}} <span class="ann">kWh/(m²·a)</span></span></div>
+    <div class="row"><span class="row-label">Energieeffizienzklasse</span><span class="row-value">{{ENERGY_CLASS}}</span></div>
+    <div class="row"><span class="row-label">Wesentliche Energieträger</span><span class="row-value">{{ENERGY_CARRIER}}</span></div>
+    <div class="row"><span class="row-label">Baujahr</span><span class="row-value">{{YEAR}}</span></div>
+    <div class="row"><span class="row-label">Gültig bis</span><span class="row-value">{{ENERGY_VALID}}</span></div>
+  </div>
+  <div class="energy-scale">
+    {{ENERGY_SCALE}}
+  </div>
+  <p class="note">Energiedaten sind synthetische Beispielangaben; der Ausweis ist in dieser Form kein offizielles Dokument.</p>
+  <div class="section-gap">
+    <p class="kicker">Provision</p>
+    <div class="rows">
+      <div class="row"><span class="row-label">{{COMMISSION_LABEL}}</span><span class="row-value">{{COMMISSION_TEXT}}</span></div>
+    </div>
+  </div>
+  <div class="dark-block">
+    <p class="kicker">Nächster Schritt</p>
+    <h3>Unterlagen &amp; Besichtigung</h3>
+    <p>Weitere Unterlagen stellen wir auf Anfrage zur Verfügung. Besichtigungen sind nach Abstimmung möglich (synthetisches Beispiel).</p>
+  </div>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>08</span></footer>
+</section>
+
+<!-- ============ Seite 9: Rechtlicher Hinweis ============ -->
+<section class="page light">
+  <header class="ph"><span>{{BRAND_WORDMARK}}</span><span>Rechtliche Hinweise</span></header>
+  <p class="kicker">Rechtliche Hinweise</p>
+  <h2 class="display">Hinweise &amp; Haftung</h2>
+  <hr class="rule-gold">
+  <div class="legal-block">
+    <h4>Rechtlicher Hinweis</h4>
+    <p>Dieses Exposé dient ausschließlich der unverbindlichen Information und wurde mit synthetischen Beispieldaten erstellt. Sämtliche Angaben — insbesondere zu Lage, Ausstattung, Flächen und Energiewerten — sind frei erfunden und entfalten keine Rechtswirkung. Alle Bild-, Namens- und Kontaktangaben sind Platzhalter.</p>
+  </div>
+  <div class="legal-block">
+    <h4>Angaben und Haftung</h4>
+    <p>Es gelten ausschließlich die Angaben des notariell beurkundeten Kaufvertrags. Der Makler übernimmt keine Gewähr für die Richtigkeit und Vollständigkeit der dargestellten Informationen.</p>
+  </div>
+  <div class="legal-block">
+    <h4>Flächenangaben</h4>
+    <p>Sämtliche Flächen- und Maßangaben sind circa-Angaben und dienen der ersten Orientierung; maßgeblich ist die jeweilige Wohnflächenberechnung (synthetisches Beispiel).</p>
+  </div>
+  <div class="legal-block">
+    <h4>Abbildungen</h4>
+    <p>Fotografien zeigen den Zustand zum Aufnahmezeitpunkt. Grundrissdarstellungen sind schematisch und nicht maßstabsgetreu; dargestellte Möblierung ist ein Einrichtungsvorschlag und nicht Geschäftsgegenstand (synthetisches Beispiel).</p>
+  </div>
+  <div class="legal-block">
+    <h4>Verfügbarkeit und Zwischenverkauf</h4>
+    <p>Alle Angebote sind freibleibend. Zwischenverkauf, Preisänderung sowie Änderungen der Verfügbarkeit bleiben vorbehalten (synthetisches Beispiel).</p>
+  </div>
+  <footer class="pf"><span>{{FOOTER_BRAND}}</span><span>09</span></footer>
+</section>
+
+<!-- ============ Seite 10: Kontakt (dunkel) ============ -->
+<section class="page contact-page">
+  <div class="wordmark">{{BRAND_WORDMARK}}</div>
+  <hr class="contact-rule">
+  <h2 class="contact-headline">Ihre Ansprechpartner</h2>
+  <p class="contact-intro">Für Unterlagen, Besichtigungstermine oder Rückfragen erreichen Sie uns direkt.</p>
+  <div class="contact-card-dark">
+    <p class="contact-name">{{CONTACT_AGENT}}</p>
+    <p class="contact-role">{{CONTACT_AGENCY}}</p>
+    <p class="contact-line">{{CONTACT_PHONE}}</p>
+    <p class="contact-line">{{CONTACT_EMAIL}}</p>
+  </div>
+  <div class="contact-footer">
+    {{CONTACT_AGENCY}} · {{CONTACT_STREET}} · {{CONTACT_CITY}}
+    <span class="licence">{{CONTACT_LICENCE}}</span>
+  </div>
+</section>
+
+</body>
+</html>

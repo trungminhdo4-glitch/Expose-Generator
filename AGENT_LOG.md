@@ -53,3 +53,19 @@
 | Task | Finales Pre-Pilot-Paket: Baseline-Test (228+1), GTM-Referenz-Korrektur, ADR-Theme-Layout-Trennung, visuelles Review-Paket erzeugt, Owner-Gate gepruft (pending), Maklertest-Paket (4 Szenarien + Session-Kommandos) vorbereitet, Gate-Auswertung (insufficient_evidence), Abschlussbericht |
 | Commit | - (Git-Baseline blockiert durch pending visual review) |
 | Ergebnis | WARN. 228 Tests passed + 1 Skip. Visuelles Review-Paket reproduziert (8 Seiten, PDF-Hash 0cf69d21...). ADR-theme-layout-separation erstellt. GTM-Referenz korrigiert (MASTER_PROMPT ist einzige GTM-Quelle im Kit; kein separates Produktspezifikations-Dokument). Maklertest-Paket fertig (4 Session-IDs, 4 Szenarien). Phase 2A GESPERRT: 0 von 3 benotigten Maklertests durchgefuhrt. Naechster Schritt: Owner-Sichtprufung (outputs/prototype/visual_review.json), dann Git-Baseline, dann Makler-Testsessions starten. |
+
+### 2026-08-09 - Phase 1F: Premium-Layout auf Referenzniveau
+| Feld | Wert |
+|---|---|
+| Agent | Claude Code |
+| Task | Zweites Layout "premium" nach Owner-Referenz (Nobilis-Exposé) + Master-Instructions: expose_v2-Template/CSS (10 feste A4-Seiten, dunkles Cover, Serif-Display, Goldakzente, Datenzeilen), Full-Bleed-Rendering mit Ueberlauf-QA-Gate, Draft-Felder commission/branding.layout, Tonalitaets-Linter, OFL-Font-Drop-in, Master-Instructions-Reconciliation, 38 neue Tests |
+| Commit | - (keine Commits ohne Owner-Freigabe) |
+| Ergebnis | OK. 283 passed + 1 Skip (WeasyPrint) + 2 bekannte Kit-Hash-Fehler (Manifest veraltet, Owner-Entscheidung offen, unabhaengig von 1F). Premium-PDF: 10 Seiten, ~1,9 s, kein Ueberlauf, keine externen Requests. Fehlerklasse der Referenz-PDF (Footer-Kollisionen) strukturell ausgeschlossen. Naechster Schritt: OFL-Fonts einlegen (Cormorant/Inter), Owner-Sichtpruefung, Maklertests. |
+
+### 2026-08-09 - Phase 1F.1: Fonts, Beispielfotos, Rechtstext-Gegenpruefung, Kit-Rebaseline
+| Feld | Wert |
+|---|---|
+| Agent | Claude Code |
+| Task | OFL-Fonts (Cormorant Garamond + Inter, fontTools-instanzierte feste Schnitte inkl. Lizenzen), 6 Owner-Beispielfotos aus dem Referenz-Expose als Standard-Medien (Grundriss bleibt Platzhalter), GEG/PAngV-Fixes im Premium-Layout (dynamisches Energie-Wertlabel, Baujahr im Energieblock, Miet-Labels), Rechtstext-Inventar + Anwalts-Prueffragen (docs/legal-texts-review.md), KIT-MANIFEST-Rebaseline, Modell akzeptiert .jpg |
+| Commit | Phase-1F-Commit (Owner-Freigabe vom 2026-08-09) |
+| Ergebnis | OK. 288 passed + 1 Skip, 0 Fehler. Premium-PDF final: 10 Seiten, ~2,1 s, 716 KB (mailfaehig), Cormorant/Inter aktiv, echte Fotos. Naechster Schritt: Anwalts-Freigabe der Rechtstexte, Owner-Sichtpruefung, Maklertests (Szenarien 1-4). |

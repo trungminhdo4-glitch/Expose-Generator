@@ -40,6 +40,18 @@ IMAGE_FILES = (
     "gallery_bad.png",
     "floorplan.png",
 )
+# Vom Owner freigegebene Beispielfotos (aus dem Referenz-Exposé, Rechte
+# beim Owner); Standardbestueckung des Prototyps. Grundriss bleibt der
+# synthetische Platzhalter (Fotografien der Original-Grundrisse haben
+# Bildschirm-Moire und Fremdbeschriftung).
+EXAMPLE_IMAGE_FILES = (
+    "beispiel_kueche.jpg",
+    "beispiel_wohnbereich.jpg",
+    "beispiel_wohnkueche.jpg",
+    "beispiel_bad.jpg",
+    "beispiel_flur.jpg",
+    "beispiel_treppenhaus.jpg",
+)
 LOGO_FILE = "logo.png"
 
 DEFAULT_LOCATION = (
@@ -77,11 +89,16 @@ class MediaItem:
     is_floorplan: bool = False
 
 
+LAYOUTS = ("classic", "premium")
+DEFAULT_LAYOUT = "premium"
+
+
 @dataclass
 class BrandingForm:
     scheme: str = "marin-gold"
     primary_color: str = "#1F4E5F"
     secondary_color: str = "#C8A165"
+    layout: str = DEFAULT_LAYOUT
 
 
 @dataclass
@@ -102,6 +119,7 @@ class ExposeDraft:
     year_built: int = 0
     floor: int = 0
     condition: str = "Sehr gut"
+    commission: str = ""
     description: str = ""
     location_description: str = ""
     features: list[str] = field(default_factory=list)
@@ -147,6 +165,7 @@ def default_draft() -> ExposeDraft:
         year_built=prop.year_built,
         floor=prop.floor,
         condition=prop.condition,
+        commission="Provisionsfrei (fiktives Beispiel)",
         description=_description_from_fixture(),
         location_description=DEFAULT_LOCATION.format(
             address=address, district=prop.district
@@ -170,10 +189,10 @@ def default_draft() -> ExposeDraft:
             licence_note=prop.contact.licence_note,
         ),
         media=[
-            MediaItem("hero.png", visible=True, is_cover=True),
-            MediaItem("gallery_wohnbereich.png", visible=True),
-            MediaItem("gallery_kueche.png", visible=True),
-            MediaItem("gallery_bad.png", visible=True),
+            MediaItem("beispiel_kueche.jpg", visible=True, is_cover=True),
+            MediaItem("beispiel_wohnbereich.jpg", visible=True),
+            MediaItem("beispiel_wohnkueche.jpg", visible=True),
+            MediaItem("beispiel_bad.jpg", visible=True),
             MediaItem("floorplan.png", visible=True, is_floorplan=True),
         ],
         branding=BrandingForm(),
@@ -272,7 +291,12 @@ def available_images() -> tuple[str, ...]:
     images_dir = (
         pathlib.Path(__file__).resolve().parent.parent.parent / "static" / "images"
     )
-    names = sorted(p.name for p in images_dir.glob("*.png") if p.name != LOGO_FILE)
+    names = sorted(
+        p.name
+        for pattern in ("*.png", "*.jpg")
+        for p in images_dir.glob(pattern)
+        if p.name != LOGO_FILE
+    )
     return tuple(names)
 
 
@@ -341,4 +365,11 @@ def render_extras_for(draft: ExposeDraft):
         floorplan_image=floorplan_image(draft),
         primary_color=draft.branding.primary_color,
         secondary_color=draft.branding.secondary_color,
+        commission=draft.commission.strip() or None,
     )
+
+
+def layout_for(draft: ExposeDraft) -> str:
+    """Aktives Layout des Drafts; unbekannte Werte fallen auf den Default."""
+    layout = getattr(draft.branding, "layout", DEFAULT_LAYOUT)
+    return layout if layout in LAYOUTS else DEFAULT_LAYOUT

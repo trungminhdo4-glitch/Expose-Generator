@@ -21,7 +21,24 @@ from expose_poc.models import Property, SchemaError
 
 
 def test_default_draft_maps_to_fixture_property():
-    assert build_property(default_draft()) == build_fixture_property()
+    """Datenfelder identisch zum Fixture; Medien sind seit Phase 1F die
+    Owner-freigegebenen Beispielfotos (Grundriss bleibt Platzhalter)."""
+    prop = build_property(default_draft())
+    fixture = build_fixture_property()
+    assert prop.images == (
+        "beispiel_kueche.jpg",
+        "beispiel_wohnbereich.jpg",
+        "beispiel_wohnkueche.jpg",
+        "beispiel_bad.jpg",
+        "floorplan.png",
+    )
+    assert prop.floorplan == "floorplan.png"
+    import dataclasses
+
+    for field in dataclasses.fields(Property):
+        if field.name in ("images", "floorplan"):
+            continue
+        assert getattr(prop, field.name) == getattr(fixture, field.name), field.name
 
 
 def test_form_mapping_reflects_changes():
@@ -77,8 +94,8 @@ def test_build_property_puts_cover_and_floorplan_in_place():
 
 def test_hidden_images_excluded_from_gallery():
     draft = default_draft()
-    draft.media[2].visible = False  # Kueche ausblenden
-    assert "gallery_kueche.png" not in gallery_images(draft)
+    draft.media[2].visible = False  # Wohnkueche ausblenden
+    assert "beispiel_wohnkueche.jpg" not in gallery_images(draft)
 
 
 def test_build_property_caps_at_five_images():
@@ -92,7 +109,7 @@ def test_exactly_one_cover_by_default():
     draft = default_draft()
     covers = [item for item in draft.media if item.is_cover]
     assert len(covers) == 1
-    assert covers[0].filename == "hero.png"
+    assert covers[0].filename == "beispiel_kueche.jpg"
 
 
 def test_round_trip_to_dict_from_dict():

@@ -139,10 +139,13 @@ def _current_html(draft: ExposeDraft) -> str:
     from expose_poc.render_html import render_html
 
     prop = draft_mod.build_property(draft)
-    return render_html(prop, draft_mod.render_extras_for(draft))
+    return render_html(
+        prop, draft_mod.render_extras_for(draft), layout=draft_mod.layout_for(draft)
+    )
 
 
 def _run_export(draft: ExposeDraft) -> dict:
+    from expose_poc.render_html import LAYOUTS as RENDER_LAYOUTS
     from expose_poc.render_playwright import render_pdf
 
     session = _get_session()
@@ -160,7 +163,12 @@ def _run_export(draft: ExposeDraft) -> dict:
     html = _current_html(draft)
     export_html.parent.mkdir(parents=True, exist_ok=True)
     export_html.write_text(html, encoding="utf-8")
-    timing = render_pdf(str(export_html), str(latest_pdf))
+    layout = draft_mod.layout_for(draft)
+    timing = render_pdf(
+        str(export_html),
+        str(latest_pdf),
+        full_bleed=RENDER_LAYOUTS[layout]["full_bleed"],
+    )
 
     timestamp = None
     if not session:
@@ -233,6 +241,23 @@ def api_export():
     try:
         return _run_export(draft)
     except Exception as exc:
+        from expose_poc.render_playwright import PageOverflowError
+
+        if isinstance(exc, PageOverflowError):
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "ok": False,
+                    "issues": [
+                        {
+                            "level": "error",
+                            "field": "description",
+                            "message": str(exc),
+                            "code": "page_overflow",
+                        }
+                    ],
+                },
+            )
         logger.exception("Export fehlgeschlagen")
         raise HTTPException(
             status_code=500, detail=f"PDF-Erzeugung fehlgeschlagen: {exc}"

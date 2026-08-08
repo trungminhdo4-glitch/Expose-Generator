@@ -1,0 +1,443 @@
+/* ============================================================
+   expose_v2.css — Premium-Layout ("premium").
+   Editorial-Design nach Referenzniveau: dunkles Cover, Serif-
+   Display, Goldakzente, Datenzeilen mit Haarlinien, feste
+   A4-Seitencontainer mit seiteninternen Kopf-/Fusszeilen.
+   Design-Tokens als LITERALE Werte; Quelle der Wahrheit:
+   DESIGN_TOKENS_V2 in src/expose_poc/render_html.py
+   (Konsistenz wird per Test erzwungen).
+   Rendering: Playwright mit margin=0 (full bleed); jede
+   .page ist exakt eine A4-Seite. Ueberlauf wird vom Renderer
+   erkannt und bricht den Export ab (QA-Gate).
+   ============================================================ */
+
+:root {
+  --primary: #1F4E5F;
+  --secondary: #C8A165;
+  --paper: #FBFAF7;
+  --ink: #16181C;
+  --ink-panel: #16181C;
+  --text: #33363B;
+  --muted: #8B8578;
+  --line: #E4DFD3;
+}
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: "ExposeBody", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.6;
+  color: var(--text);
+  background: #FFFFFF;
+}
+
+.serif,
+h1, h2, h3 {
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ---------- Seitencontainer (fixe A4-Geometrie) ---------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  break-after: page;
+  background: var(--paper);
+}
+.page:last-child { break-after: auto; }
+
+.page.light {
+  padding: 30mm 17mm 22mm 17mm;
+}
+
+/* Seiteninterner Kopf (Haarlinie, Marke links, Rubrik rechts) */
+.ph {
+  position: absolute;
+  top: 11mm; left: 17mm; right: 17mm;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 3mm;
+  border-bottom: 0.5pt solid var(--line);
+  font-size: 6.8pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Seiteninterner Fuss (Marke links, Seitenzahl rechts) */
+.pf {
+  position: absolute;
+  bottom: 10mm; left: 17mm; right: 17mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.8pt;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* ---------- Grundelemente ---------- */
+
+.kicker {
+  font-size: 7pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  font-weight: 600;
+  margin-bottom: 4.5mm;
+}
+
+h2.display {
+  font-size: 23pt;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  margin-bottom: 5mm;
+  max-width: 150mm;
+}
+
+.rule-gold {
+  border: 0;
+  border-top: 1pt solid var(--secondary);
+  width: 17mm;
+  margin: 0 0 8mm 0;
+}
+
+.lede {
+  font-size: 10.6pt;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 168mm;
+  margin-bottom: 8mm;
+}
+
+.body-text p {
+  margin-bottom: 4mm;
+  max-width: 172mm;
+}
+.body-text p:first-child {
+  font-size: 10.6pt;
+  color: var(--ink);
+}
+
+.note {
+  font-size: 7.6pt;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 6mm;
+  max-width: 172mm;
+}
+
+/* ---------- Seite 1: Cover ---------- */
+
+.cover { background: var(--ink-panel); }
+
+.cover-photo {
+  position: relative;
+  height: 168mm;
+  background-size: cover;
+  background-position: center;
+}
+.cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,12,15,0.42) 0%, rgba(10,12,15,0.05) 30%, rgba(10,12,15,0.55) 100%);
+}
+.cover-top {
+  position: absolute;
+  top: 14mm; left: 17mm; right: 17mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.wordmark {
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 12.5pt;
+  letter-spacing: 0.42em;
+  color: #F4F1E9;
+  text-transform: uppercase;
+}
+.cover-loc {
+  font-size: 7pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.cover-panel {
+  position: absolute;
+  top: 168mm; bottom: 0; left: 0; right: 0;
+  padding: 13mm 17mm 12mm 17mm;
+  color: #E9E6DD;
+}
+.cover-panel .kicker { margin-bottom: 5mm; }
+.cover-title {
+  font-size: 34pt;
+  line-height: 1.08;
+  color: #F7F4EC;
+  margin-bottom: 3.5mm;
+}
+.cover-subline {
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 13.5pt;
+  color: var(--secondary);
+  margin-bottom: 8mm;
+}
+.cover-panel .rule-fill {
+  border: 0;
+  border-top: 0.5pt solid rgba(200,161,101,0.55);
+  margin-bottom: 8mm;
+}
+.cover-facts {
+  display: flex;
+}
+.cf {
+  flex: 1;
+  border-left: 0.75pt solid rgba(200,161,101,0.5);
+  padding-left: 5mm;
+  margin-right: 6mm;
+}
+.cf-label {
+  display: block;
+  font-size: 6.6pt;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(233,230,221,0.62);
+  margin-bottom: 1.6mm;
+}
+.cf-value {
+  display: block;
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 14.5pt;
+  color: #F7F4EC;
+}
+
+/* ---------- Datenzeilen (Ueberblick, Energie) ---------- */
+
+.rows { border-top: 0.75pt solid var(--ink); }
+.row {
+  display: flex;
+  align-items: baseline;
+  padding: 3.4mm 0;
+  border-bottom: 0.5pt solid var(--line);
+}
+.row-label {
+  width: 52mm;
+  flex: none;
+  font-size: 6.8pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.row-value {
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 12pt;
+  color: var(--ink);
+}
+.row-value .ann {
+  font-family: "ExposeBody", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.4pt;
+  color: var(--muted);
+  margin-left: 2mm;
+}
+
+/* ---------- Bilder ---------- */
+
+figure.pfig { break-inside: avoid; }
+figure.pfig img {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+figure.pfig figcaption {
+  font-size: 6.8pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2.4mm;
+}
+
+.figure-block { margin-top: 8mm; }
+.figure-block img { height: 92mm; }
+.figure-block.tall img { height: 112mm; }
+
+.impressions .main img { height: 108mm; }
+.impressions .pair {
+  display: flex;
+  gap: 6mm;
+  margin-top: 9mm;
+}
+.impressions .pair figure { flex: 1; }
+.impressions .pair img { height: 60mm; }
+
+/* ---------- Ausstattung ---------- */
+
+.detail-list {
+  list-style: none;
+  column-count: 2;
+  column-gap: 11mm;
+  margin-top: 2mm;
+}
+.detail-list li {
+  break-inside: avoid;
+  position: relative;
+  padding: 1.7mm 0 1.7mm 7mm;
+  font-size: 9.6pt;
+}
+.detail-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--secondary);
+}
+
+/* ---------- Energie ---------- */
+
+.energy-scale {
+  display: flex;
+  margin: 6mm 0 2mm 0;
+  border: 0.5pt solid var(--line);
+}
+.energy-scale span {
+  flex: 1;
+  text-align: center;
+  padding: 2.4mm 0;
+  font-size: 8pt;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: #F3F0E9;
+  border-right: 0.5pt solid var(--line);
+}
+.energy-scale span:last-child { border-right: 0; }
+.energy-scale span.active {
+  background: var(--ink);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.section-gap { margin-top: 13mm; }
+
+/* ---------- Dunkler Akzentblock ---------- */
+
+.dark-block {
+  background: var(--ink-panel);
+  color: #E9E6DD;
+  padding: 10mm 12mm;
+  margin-top: 12mm;
+}
+.dark-block .kicker { margin-bottom: 3.5mm; }
+.dark-block h3 {
+  font-size: 15.5pt;
+  color: #F7F4EC;
+  margin-bottom: 3mm;
+}
+.dark-block p {
+  font-size: 9.2pt;
+  color: rgba(233,230,221,0.85);
+  max-width: 150mm;
+}
+
+/* ---------- Grundriss ---------- */
+
+.floorplan-frame {
+  background: #F3F0E9;
+  padding: 8mm;
+  margin-top: 2mm;
+}
+.floorplan-frame img {
+  width: 100%;
+  height: 148mm;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Rechtliche Hinweise ---------- */
+
+.legal-block { margin-bottom: 5mm; }
+.legal-block h4 {
+  font-size: 7.2pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 1.6mm;
+}
+.legal-block p {
+  font-size: 8.2pt;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: justify;
+}
+
+/* ---------- Kontaktseite (dunkel) ---------- */
+
+.contact-page {
+  background: var(--ink-panel);
+  color: #E9E6DD;
+  padding: 34mm 24mm 20mm 24mm;
+  text-align: center;
+}
+.contact-page .wordmark { font-size: 15pt; }
+.contact-sub {
+  font-size: 6.8pt;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(233,230,221,0.55);
+  margin-top: 2mm;
+}
+.contact-rule {
+  border: 0;
+  border-top: 1pt solid var(--secondary);
+  width: 22mm;
+  margin: 12mm auto;
+}
+.contact-headline {
+  font-size: 22pt;
+  color: #F7F4EC;
+  margin-bottom: 5mm;
+}
+.contact-intro {
+  font-size: 9.4pt;
+  color: rgba(233,230,221,0.75);
+  max-width: 110mm;
+  margin: 0 auto 16mm auto;
+}
+.contact-card-dark {
+  display: inline-block;
+  text-align: left;
+  border-top: 0.5pt solid rgba(200,161,101,0.55);
+  padding-top: 7mm;
+  min-width: 78mm;
+}
+.contact-name {
+  font-family: "ExposeDisplay", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 15pt;
+  color: #F7F4EC;
+}
+.contact-role {
+  font-size: 6.8pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin: 1.5mm 0 5mm 0;
+}
+.contact-line { font-size: 9.4pt; color: rgba(233,230,221,0.85); }
+
+.contact-footer {
+  position: absolute;
+  bottom: 14mm; left: 24mm; right: 24mm;
+  border-top: 0.5pt solid rgba(233,230,221,0.16);
+  padding-top: 5mm;
+  font-size: 8.2pt;
+  color: rgba(233,230,221,0.6);
+}
+.contact-footer .licence {
+  display: block;
+  font-size: 7.2pt;
+  margin-top: 1.5mm;
+  color: rgba(233,230,221,0.45);
+}

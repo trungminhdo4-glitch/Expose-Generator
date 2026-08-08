@@ -22,6 +22,26 @@ MAX_YEAR = 2026
 MIN_YEAR = 1900
 MAX_ENERGY_DEMAND = 300.0
 
+# Tonalitaets-Linter (Master-Instructions §3): sachlich-edel statt
+# Superlativprosa. Treffer sind Warnungen, keine Blocker — der Makler
+# entscheidet. Abgleich case-insensitiv auf Titel, Beschreibung, Lage.
+FORBIDDEN_PHRASES = (
+    "einzigartiges wohngefühl",
+    "wohnen wie im traum",
+    "juwel",
+    "highlight der extraklasse",
+    "traumhaft",
+    "exklusivst",
+    "absolute rarität",
+    "einmalige gelegenheit",
+)
+
+# Kapazitaet der festen Beschreibungsseite im Premium-Layout (Zeichen).
+# Ab OBJEKT_FIGURE_MAX_DESCRIPTION (1500) entfaellt dort das Bild;
+# reine Textseite fasst ca. 3200 Zeichen. Der Export prueft hart.
+PREMIUM_DESCRIPTION_WARN = 2800
+PREMIUM_DESCRIPTION_HINT = 1500
+
 
 @dataclass(frozen=True)
 class Issue:
@@ -376,10 +396,95 @@ def _media(draft: ExposeDraft) -> list[Issue]:
     return issues
 
 
+def _tonality(draft: ExposeDraft) -> list[Issue]:
+    """Floskel-Check nach Master-Instructions §3 (Warnung, kein Blocker)."""
+    issues: list[Issue] = []
+    fields = (
+        ("title", draft.title),
+        ("description", draft.description),
+        ("location_description", draft.location_description),
+    )
+    for field, text in fields:
+        lowered = text.lower()
+        hits = [phrase for phrase in FORBIDDEN_PHRASES if phrase in lowered]
+        if hits:
+            issues.append(
+                _warning(
+                    field,
+                    "tonality_phrase",
+                    f"Werbefloskel im Text („{hits[0]}“) — sachlich-konkrete "
+                    "Formulierung wirkt hochwertiger.",
+                )
+            )
+    return issues
+
+
+def _commission(draft: ExposeDraft) -> list[Issue]:
+    issues: list[Issue] = []
+    commission = draft.commission.strip()
+    if not commission:
+        issues.append(
+            _warning(
+                "commission",
+                "commission_missing",
+                "Provisionsangabe fehlt — im Exposé erscheint der Standardtext. "
+                "Bei Käuferprovision MwSt.-Hinweis nicht vergessen.",
+            )
+        )
+    elif "%" in commission and "mwst" not in commission.lower():
+        issues.append(
+            _warning(
+                "commission",
+                "commission_vat_hint",
+                "Provision in Prozent ohne MwSt.-Hinweis — „inkl. MwSt.“ ergänzen.",
+            )
+        )
+    return issues
+
+
+def _premium_capacity(draft: ExposeDraft) -> list[Issue]:
+    """Laengenbudget der festen Premium-Seiten (verhindert Export-Abbruch)."""
+    from expose_app.draft import layout_for
+
+    if layout_for(draft) != "premium":
+        return []
+    issues: list[Issue] = []
+    length = len(draft.description.strip())
+    if length > PREMIUM_DESCRIPTION_WARN:
+        issues.append(
+            _warning(
+                "description",
+                "description_overflow_risk",
+                f"Beschreibung sehr lang ({length} Zeichen) — die Objektseite "
+                "im Premium-Layout kann überlaufen; der Export prüft das hart.",
+            )
+        )
+    elif length > PREMIUM_DESCRIPTION_HINT:
+        issues.append(
+            _hint(
+                "description",
+                "description_long",
+                f"Beschreibung lang ({length} Zeichen) — ab ca. 1.500 Zeichen "
+                "entfällt das Bild auf der Objektseite zugunsten des Textes.",
+            )
+        )
+    return issues
+
+
 def validate(draft: ExposeDraft) -> list[Issue]:
     """Alle Regeln auswerten; Fehler blockieren den Export."""
     issues: list[Issue] = []
-    for check in (_texts, _numbers, _features, _energy, _contact, _media):
+    for check in (
+        _texts,
+        _numbers,
+        _features,
+        _energy,
+        _contact,
+        _media,
+        _tonality,
+        _commission,
+        _premium_capacity,
+    ):
         issues.extend(check(draft))
 
     if not any(issue.level == "error" for issue in issues):

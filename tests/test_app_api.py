@@ -82,7 +82,7 @@ def test_preview_serves_rendered_html(client):
 def test_preview_and_export_use_same_html_source(client, monkeypatch):
     captured = {}
 
-    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False):
+    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False, **kwargs):
         captured["html_path"] = pathlib.Path(html_path)
         pathlib.Path(pdf_path).write_bytes(b"%PDF-1.4 fake")
         return {
@@ -103,7 +103,7 @@ def test_preview_and_export_use_same_html_source(client, monkeypatch):
 def test_export_blocked_on_invalid_draft(client, monkeypatch):
     rendered = []
 
-    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False):
+    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False, **kwargs):
         rendered.append(html_path)
         return {"total_seconds": 0.1}
 
@@ -122,7 +122,7 @@ def test_export_blocked_on_invalid_draft(client, monkeypatch):
 
 
 def test_export_succeeds_with_valid_draft(client, monkeypatch):
-    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False):
+    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False, **kwargs):
         pathlib.Path(pdf_path).write_bytes(b"%PDF-1.4 fake")
         return {"total_seconds": 0.2, "load_seconds": 0.1, "render_seconds": 0.1}
 
@@ -138,7 +138,7 @@ def test_export_succeeds_with_valid_draft(client, monkeypatch):
 
 
 def test_export_creates_timestamped_copy(client, monkeypatch):
-    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False):
+    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False, **kwargs):
         pathlib.Path(pdf_path).write_bytes(b"%PDF-1.4 fake")
         return {"total_seconds": 0.2}
 
@@ -162,7 +162,7 @@ def test_reset_endpoint_restores_default(client):
 def test_latest_pdf_endpoint(client, monkeypatch):
     assert client.get("/api/latest-pdf").json()["ok"] is False
 
-    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False):
+    def fake_render_pdf(html_path, pdf_path, blocked_urls=None, close_browser=False, **kwargs):
         pathlib.Path(pdf_path).write_bytes(b"%PDF-1.4 fake")
 
     monkeypatch.setattr("expose_poc.render_playwright.render_pdf", fake_render_pdf)
@@ -212,10 +212,10 @@ def test_branding_reaches_preview(client):
 def test_media_order_reaches_preview(client):
     state = _state(client)
     media = state["draft"]["media"]
-    media[0], media[1] = media[1], media[0]  # Wohnbereich wird Titelbild
+    for item in media:
+        item["is_cover"] = item["filename"] == "beispiel_wohnbereich.jpg"
     client.put("/api/state", json={"draft": state["draft"]})
     html = client.get("/preview/expose.html").text
-    gallery = re.search(r'class="gallery">(.*?)</div>', html, re.S)
-    assert gallery is not None
-    assert "gallery_wohnbereich.png" in html
+    # Premium-Layout: Titelbild liegt als Cover-Hintergrund im HTML.
+    assert "url('../static/images/beispiel_wohnbereich.jpg')" in html
     assert default_draft().title in html  # Zustand trotzdem valide

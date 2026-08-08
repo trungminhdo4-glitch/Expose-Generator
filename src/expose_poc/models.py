@@ -131,8 +131,11 @@ class Property:
             raise SchemaError("features hat unerwartet viele Eintraege")
         if not (3 <= len(self.images) <= 5):
             raise SchemaError("images muss 3..5 Eintraege haben")
-        if not all(name.endswith(".png") for name in self.images + (self.floorplan,)):
-            raise SchemaError("alle Bildnamen muessen .png sein")
+        if not all(
+            name.endswith((".png", ".jpg"))
+            for name in self.images + (self.floorplan,)
+        ):
+            raise SchemaError("alle Bildnamen muessen .png oder .jpg sein")
         if self.floorplan not in self.images:
             raise SchemaError("floorplan muss in images enthalten sein")
 

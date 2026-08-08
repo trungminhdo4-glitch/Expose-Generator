@@ -33,6 +33,22 @@ class BlockedRequestError(RuntimeError):
     """Wird geworfen, wenn waehrend des Renderns externe Ressourcen abgerufen werden."""
 
 
+class PageOverflowError(RuntimeError):
+    """Inhalt einer festen A4-Seite laeuft ueber (Premium-Layout-QA).
+
+    Lieber lauter Abbruch als ein PDF mit abgeschnittenen Elementen.
+    """
+
+
+# JS-Messung: feste .page-Container, deren Inhalt hoeher ist als die Seite.
+# Toleranz 3px gegen Subpixel-Rundung.
+_OVERFLOW_PROBE = """
+() => Array.from(document.querySelectorAll('.page'))
+  .map((el, i) => ({ page: i + 1, over: el.scrollHeight - el.clientHeight }))
+  .filter((x) => x.over > 3)
+"""
+
+
 def install_request_guard(
     page: Page, blocked_urls: list[str] | None = None
 ) -> list[str]:
@@ -65,9 +81,13 @@ def render_pdf(
     pdf_path: str,
     blocked_urls: list[str] | None = None,
     close_browser: bool = False,
+    full_bleed: bool = False,
 ) -> dict:
     """Rendert ein HTML-Dokument in eine A4-PDF-Datei.
 
+    full_bleed=True (Premium-Layout): Randlos drucken (margin 0, keine
+    Playwright-Header/Footer — Kopf- und Fusszeilen liegen im Dokument),
+    zusaetzlich Ueberlaufpruefung der festen A4-Seitencontainer.
     Liefert ein Timing-Diktat mit Startzeit, Ladezeit und Renderzeit.
     """
     started = time.perf_counter()
@@ -79,16 +99,38 @@ def render_pdf(
         page.evaluate("document.fonts.ready.then(() => true)")
         load_elapsed = time.perf_counter() - started
 
+        if full_bleed:
+            overflowing = page.evaluate(_OVERFLOW_PROBE)
+            if overflowing:
+                browser.close()
+                pages = ", ".join(
+                    f"Seite {o['page']} (+{o['over']}px)" for o in overflowing
+                )
+                raise PageOverflowError(
+                    f"Inhalt laeuft ueber feste A4-Seiten hinaus: {pages}. "
+                    "Texte kuerzen oder Layoutkapazitaet pruefen."
+                )
+
         render_started = time.perf_counter()
-        page.pdf(
-            path=pdf_path,
-            format="A4",
-            print_background=True,
-            margin=PAGE_MARGIN,
-            display_header_footer=True,
-            header_template=HEADER_TEMPLATE,
-            footer_template=FOOTER_TEMPLATE,
-        )
+        if full_bleed:
+            page.pdf(
+                path=pdf_path,
+                format="A4",
+                print_background=True,
+                margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
+                display_header_footer=False,
+                prefer_css_page_size=True,
+            )
+        else:
+            page.pdf(
+                path=pdf_path,
+                format="A4",
+                print_background=True,
+                margin=PAGE_MARGIN,
+                display_header_footer=True,
+                header_template=HEADER_TEMPLATE,
+                footer_template=FOOTER_TEMPLATE,
+            )
         render_elapsed = time.perf_counter() - render_started
         if blocked:
             raise BlockedRequestError(f"Externe Requests waehrend Rendering: {blocked}")

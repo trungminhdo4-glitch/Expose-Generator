@@ -669,7 +669,7 @@
     reason.classList.remove("hidden");
     if (res.issues && res.issues.length > 0) {
       const msgs = res.issues
-        .filter((i) => i.severity === "error")
+        .filter((i) => i.level === "error" || i.severity === "error")
         .map((i) => i.message)
         .join("; ");
       reason.textContent = "Export blockiert: " + (msgs || "Unbekannte Validierungsfehler");

@@ -26,6 +26,26 @@ PROJECT_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 TEMPLATE_PATH = PROJECT_ROOT / "templates" / "expose_v1.html"
 CSS_PATH = PROJECT_ROOT / "static" / "css" / "expose.css"
 OUTPUT_HTML = PROJECT_ROOT / "outputs" / "expose_v1.html"
+FONTS_DIR = PROJECT_ROOT / "static" / "fonts"
+
+# Layout-Registry: "classic" = bisheriges v1 (strikte Tokenpruefung,
+# Playwright-Header/Footer, 16/14mm-Raender). "premium" = editorialer
+# Stil (feste A4-Seiten, full bleed, seiteninterne Kopf-/Fusszeilen).
+LAYOUTS = {
+    "classic": {
+        "template": PROJECT_ROOT / "templates" / "expose_v1.html",
+        "css": PROJECT_ROOT / "static" / "css" / "expose.css",
+        "strict_tokens": True,
+        "full_bleed": False,
+    },
+    "premium": {
+        "template": PROJECT_ROOT / "templates" / "expose_v2.html",
+        "css": PROJECT_ROOT / "static" / "css" / "expose_v2.css",
+        "strict_tokens": False,
+        "full_bleed": True,
+    },
+}
+DEFAULT_LAYOUT = "classic"
 
 TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 
@@ -39,6 +59,13 @@ GALLERY_CAPTIONS = {
     "gallery_kueche.png": "Küche (Platzhalter)",
     "gallery_bad.png": "Bad (Platzhalter)",
     "floorplan.png": "Grundriss (Platzhalter)",
+    # Owner-freigegebene Beispielfotos (Referenz-Exposé)
+    "beispiel_kueche.jpg": "Küche mit Kochinsel (Beispielfoto)",
+    "beispiel_wohnbereich.jpg": "Wohnbereich (Beispielfoto)",
+    "beispiel_wohnkueche.jpg": "Wohn- und Essbereich (Beispielfoto)",
+    "beispiel_bad.jpg": "Wannenbad (Beispielfoto)",
+    "beispiel_flur.jpg": "Flur mit Rundbögen (Beispielfoto)",
+    "beispiel_treppenhaus.jpg": "Treppenhaus (Beispielfoto)",
 }
 
 
@@ -61,6 +88,7 @@ class RenderExtras:
     floorplan_image: str | None = None
     primary_color: str | None = None
     secondary_color: str | None = None
+    commission: str | None = None
 
 
 DESIGN_TOKENS = {
@@ -81,6 +109,28 @@ DESIGN_TOKENS = {
     "PAGE_MARGIN_TOP": "16mm",
     "PAGE_MARGIN_SIDE": "14mm",
 }
+
+# Literale Werte in static/css/expose_v2.css; Konsistenz per Test.
+DESIGN_TOKENS_V2 = {
+    "PRIMARY_COLOR": "#1F4E5F",
+    "SECONDARY_COLOR": "#C8A165",
+    "PAPER_COLOR": "#FBFAF7",
+    "INK_COLOR": "#16181C",
+    "TEXT_COLOR": "#33363B",
+    "MUTED_COLOR": "#8B8578",
+    "LINE_COLOR": "#E4DFD3",
+    "FONT_DISPLAY": "Palatino Linotype",
+    "FONT_BODY": "Segoe UI",
+    "FONT_BODY_SIZE": "9.8pt",
+    "PAGE_PADDING_TOP": "30mm",
+    "PAGE_PADDING_SIDE": "17mm",
+}
+
+DEFAULT_COMMISSION = "Provisionsfrei (fiktives Beispiel)"
+
+# Ab dieser Beschreibungslaenge (Zeichen) entfaellt das Bild auf der
+# Objektseite des Premium-Layouts (feste Seitenkapazitaet).
+OBJEKT_FIGURE_MAX_DESCRIPTION = 1500
 
 # Erwartete Abschnitte im Dokument (Praesenz-Test; exakte Strings des Templates)
 EXPECTED_SECTIONS = (
@@ -193,6 +243,175 @@ def branding_style(primary_color: str, secondary_color: str) -> str:
     )
 
 
+def _mix_hex(color: str, base: str, ratio: float) -> str:
+    """Mischt color mit base (ratio = Anteil von color), deterministisch in Python.
+
+    Bewusst kein CSS color-mix: das Ergebnis soll rendererunabhaengig
+    identisch sein (WeasyPrint-Pfad kennt color-mix nicht).
+    """
+    c = tuple(int(color[i : i + 2], 16) for i in (1, 3, 5))
+    b = tuple(int(base[i : i + 2], 16) for i in (1, 3, 5))
+    mixed = tuple(round(cc * ratio + bb * (1 - ratio)) for cc, bb in zip(c, b))
+    return "#" + "".join(f"{v:02X}" for v in mixed)
+
+
+def branding_style_premium(primary_color: str, secondary_color: str) -> str:
+    """Premium-Branding: Panelton wird aus der Primaerfarbe abgedunkelt."""
+    for color in (primary_color, secondary_color):
+        if not _HEX_COLOR_RE.match(color):
+            raise ValueError(f"Ungueltige Farbe (erwartet #RRGGBB): {color!r}")
+    ink_panel = _mix_hex(primary_color, "#101216", 0.28)
+    return (
+        "<style>\n"
+        f":root {{ --primary: {primary_color}; --secondary: {secondary_color}; "
+        f"--ink-panel: {ink_panel}; }}\n"
+        "</style>"
+    )
+
+
+_FONT_WEIGHTS = (
+    ("bold", "700"),
+    ("semibold", "600"),
+    ("medium", "500"),
+    ("regular", "400"),
+)
+
+
+def fonts_style() -> str:
+    """Optionale lokale OFL-Fonts einbinden (Drop-in, kein Netzzugriff).
+
+    Konvention (static/fonts/): Dateien 'display-*.woff2' -> Familie
+    "ExposeDisplay", 'body-*.woff2' -> "ExposeBody". Gewicht aus dem
+    Dateinamen (regular/medium/semibold/bold), optional 'italic'.
+    Ohne Fontdateien greift der Systemfont-Fallback im CSS.
+    """
+    if not FONTS_DIR.is_dir():
+        return ""
+    faces = []
+    for path in sorted(FONTS_DIR.glob("*.woff2")):
+        stem = path.stem.lower()
+        if stem.startswith("display-"):
+            family = "ExposeDisplay"
+        elif stem.startswith("body-"):
+            family = "ExposeBody"
+        else:
+            continue
+        weight = next((w for key, w in _FONT_WEIGHTS if key in stem), "400")
+        style = "italic" if "italic" in stem else "normal"
+        faces.append(
+            f'@font-face {{ font-family: "{family}"; '
+            f'src: url("../static/fonts/{path.name}") format("woff2"); '
+            f"font-weight: {weight}; font-style: {style}; }}"
+        )
+    if not faces:
+        return ""
+    return "<style>\n" + "\n".join(faces) + "\n</style>"
+
+
+def premium_figure(filename: str, extra_class: str = "") -> str:
+    caption = _gallery_caption(filename).split(" (Platzhalter)")[0]
+    cls = f"pfig {extra_class}".strip()
+    return (
+        f'<figure class="{cls}"><img src="{_asset_src(filename)}" '
+        f'alt="{_esc(caption)}">'
+        f"<figcaption>{_esc(caption)}</figcaption></figure>"
+    )
+
+
+def impression_markup(filenames: tuple[str, ...]) -> str:
+    """Impressionen-Seite: erstes Bild gross, bis zu zwei weitere als Paar."""
+    if not filenames:
+        return '<p class="note">Keine weiteren Aufnahmen hinterlegt.</p>'
+    parts = [f'<div class="main">{premium_figure(filenames[0])}</div>']
+    pair = filenames[1:3]
+    if pair:
+        figs = "".join(premium_figure(name) for name in pair)
+        parts.append(f'<div class="pair">{figs}</div>')
+    return "\n  ".join(parts)
+
+
+def _is_rental(marketing: str) -> bool:
+    return marketing.strip().lower() == "miete"
+
+
+def price_label(marketing: str) -> str:
+    """PAngV-korrektes Preislabel je Vermarktungsart."""
+    return "Monatsmiete" if _is_rental(marketing) else "Kaufpreis"
+
+
+def price_annotation(marketing: str) -> str:
+    # Miete: keine pauschale Annotation — Kalt-/Warmmiete und Nebenkosten
+    # sind eigene Pflichtfelder (siehe docs/legal-texts-review.md).
+    return "" if _is_rental(marketing) else "zzgl. Erwerbsnebenkosten"
+
+
+def commission_label(marketing: str) -> str:
+    return "Provision" if _is_rental(marketing) else "Käuferprovision"
+
+
+def energy_value_label(certificate_type: str) -> str:
+    """GEG-korrekte Bezeichnung: Bedarf (Bedarfsausweis) vs. Verbrauch."""
+    if certificate_type.strip().lower().startswith("verbrauch"):
+        return "Endenergieverbrauch"
+    return "Endenergiebedarf"
+
+
+def overview_rows(prop: Property, extras: RenderExtras) -> str:
+    """Datenzeilen der Ueberblicksseite (Label links, Serif-Wert rechts)."""
+    marketing = extras.marketing_type or "Kauf"
+    commission = extras.commission or DEFAULT_COMMISSION
+    rows: list[tuple[str, str, str]] = [
+        ("Adresse", _esc(prop.address), ""),
+        ("Objektart", _esc(prop.object_type), _esc(marketing)),
+        ("Wohnfläche", format_area(prop.living_area_m2), ""),
+    ]
+    if extras.plot_area_m2 and extras.plot_area_m2 > 0:
+        rows.append(("Grundstücksfläche", format_area(extras.plot_area_m2), ""))
+    rows.extend(
+        [
+            ("Zimmer", str(prop.rooms), ""),
+            ("Etage", f"{prop.floor}. OG", ""),
+            ("Baujahr", str(prop.year_built), ""),
+            ("Zustand", _esc(prop.condition), ""),
+            (
+                "Energieeffizienzklasse",
+                _esc(prop.energy.energy_class),
+                _esc(prop.energy.certificate_type),
+            ),
+            (
+                price_label(marketing),
+                format_price(prop.price_eur),
+                price_annotation(marketing),
+            ),
+            (commission_label(marketing), _esc(commission), ""),
+        ]
+    )
+    html_rows = []
+    for label, value, annotation in rows:
+        ann = f' <span class="ann">{annotation}</span>' if annotation else ""
+        html_rows.append(
+            f'<div class="row"><span class="row-label">{label}</span>'
+            f'<span class="row-value">{value}{ann}</span></div>'
+        )
+    return "\n    ".join(html_rows)
+
+
+def overview_lede(prop: Property, extras: RenderExtras) -> str:
+    """Deterministischer Einleitungssatz der Ueberblicksseite (nur Strukturdaten).
+
+    Bewusst artikelfrei formuliert, damit alle Objektarten grammatisch
+    korrekt bleiben (die Wohnung / das Haus / das Grundstück).
+    """
+    marketing = (extras.marketing_type or "Kauf").strip()
+    offer = "zur Miete" if marketing.lower() == "miete" else "zum Kauf"
+    return (
+        f"{prop.object_type} im {prop.district}, angeboten {offer}: "
+        f"{format_area(prop.living_area_m2)} Wohnfläche, {prop.rooms} Zimmer, "
+        f"Baujahr {prop.year_built}. Zustand: {prop.condition.lower()}, "
+        f"Energieeffizienzklasse {prop.energy.energy_class}."
+    )
+
+
 def _tokens(prop: Property, extras: RenderExtras | None = None) -> dict[str, str]:
     extras = extras or RenderExtras()
     description_p1, description_p2 = build_description(prop)
@@ -265,22 +484,109 @@ def _tokens(prop: Property, extras: RenderExtras | None = None) -> dict[str, str
     }
 
 
-def render_html(prop: Property, extras: RenderExtras | None = None) -> str:
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+def _premium_tokens(prop: Property, extras: RenderExtras | None = None) -> dict[str, str]:
+    """Zusatztoken des Premium-Layouts (aufbauend auf den Basis-Token)."""
+    extras = extras or RenderExtras()
     tokens = _tokens(prop, extras)
+
+    primary = extras.primary_color or DESIGN_TOKENS_V2["PRIMARY_COLOR"]
+    secondary = extras.secondary_color or DESIGN_TOKENS_V2["SECONDARY_COLOR"]
+    tokens["BRANDING_STYLE"] = branding_style_premium(primary, secondary)
+    tokens["FONTS_STYLE"] = fonts_style()
+
+    marketing = extras.marketing_type or "Kauf"
+    gallery = extras.gallery_images or (
+        "gallery_wohnbereich.png",
+        "gallery_kueche.png",
+        "gallery_bad.png",
+    )
+    cover_image = extras.cover_image or "hero.png"
+
+    # Bildverteilung: 1. Bild -> Objektseite, 2. Bild -> Lageseite,
+    # Rest -> Impressionen. Bei langer Beschreibung entfaellt das Bild
+    # auf der Objektseite (Seitenkapazitaet) und wandert zu den
+    # Impressionen. Bleibt die Impressionen-Seite unterbesetzt, wird
+    # das Titelbild dort wiederverwendet.
+    description_len = len((extras.description or "").strip()) or 700
+    objekt_has_figure = description_len <= OBJEKT_FIGURE_MAX_DESCRIPTION
+    remaining = list(gallery)
+    objekt_fig = ""
+    if objekt_has_figure and remaining:
+        objekt_fig = premium_figure(remaining.pop(0))
+    lage_fig = premium_figure(remaining.pop(0)) if remaining else ""
+    impressions = list(remaining)
+    if len(impressions) < 2 and cover_image not in impressions:
+        impressions.append(cover_image)
+
+    tokens.update(
+        {
+            "BRAND_WORDMARK": _esc(_wordmark(prop.contact.agency_name)),
+            "FOOTER_BRAND": _esc(prop.contact.agency_name),
+            "DISTRICT_UPPER": _esc(prop.district.upper()),
+            "COVER_KICKER": _esc(f"{prop.object_type} · {marketing}".upper()),
+            "COVER_SUBLINE": _esc(f"{prop.address} · {prop.district}"),
+            "ROOMS_NUM": str(prop.rooms),
+            "OVERVIEW_HEADLINE": _esc(f"{prop.object_type} im {prop.district}"),
+            "OVERVIEW_LEDE": _esc(overview_lede(prop, extras)),
+            "OVERVIEW_ROWS": overview_rows(prop, extras),
+            "OBJEKT_FIGURE": objekt_fig,
+            "LAGE_FIGURE": lage_fig,
+            "IMPRESSION_FIGURES": impression_markup(tuple(impressions)),
+            "COMMISSION_TEXT": _esc(extras.commission or DEFAULT_COMMISSION),
+            "PRICE_LABEL": price_label(marketing),
+            "PRICE_ANNOTATION": price_annotation(marketing),
+            "COMMISSION_LABEL": commission_label(marketing),
+            "ENERGY_VALUE_LABEL": energy_value_label(prop.energy.certificate_type),
+        }
+    )
+    return tokens
+
+
+def _wordmark(agency_name: str) -> str:
+    """Wortmarke: Agenturname ohne Rechtsform, versal (fuer Cover/Kontakt)."""
+    name = agency_name.strip()
+    for suffix in (" GmbH & Co. KG", " GmbH", " AG", " KG", " UG", " e.K."):
+        if name.endswith(suffix):
+            name = name[: -len(suffix)]
+            break
+    return name.upper()
+
+
+def _apply_tokens(template: str, tokens: dict[str, str], strict: bool) -> str:
+    """Tokenersetzung. strict: jedes Token des Diktats MUSS im Template
+    vorkommen (v1-Determinismus-Garantie). In beiden Modi duerfen keine
+    unersetzten Token uebrig bleiben."""
     html = template
     replaced: set[str] = set()
     for name, value in tokens.items():
         token = "{{" + name + "}}"
         count = html.count(token)
         if count == 0:
-            raise ValueError(f"Token {token} kommt im Template nicht vor")
+            if strict:
+                raise ValueError(f"Token {token} kommt im Template nicht vor")
+            continue
         html = html.replace(token, value)
         replaced.add(token)
     leftovers = sorted(set(TOKEN_RE.findall(html)) - replaced)
     if leftovers:
         raise ValueError(f"Unersetzte Token im HTML: {leftovers}")
     return html
+
+
+def render_html(
+    prop: Property,
+    extras: RenderExtras | None = None,
+    layout: str = DEFAULT_LAYOUT,
+) -> str:
+    if layout not in LAYOUTS:
+        raise ValueError(f"Unbekanntes Layout {layout!r}; erwartet {sorted(LAYOUTS)}")
+    config = LAYOUTS[layout]
+    template = config["template"].read_text(encoding="utf-8")
+    if layout == "premium":
+        tokens = _premium_tokens(prop, extras)
+    else:
+        tokens = _tokens(prop, extras)
+    return _apply_tokens(template, tokens, strict=config["strict_tokens"])
 
 
 def build_html_file(prop: Property) -> tuple[str, str]:

@@ -40,6 +40,15 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+## Layouts (Phase 1F)
+
+- **premium** (Standard): Editorial-Design auf Referenzniveau — dunkles
+  Cover, Serif-Display, Goldakzente, Datenzeilen, 10 feste A4-Seiten,
+  full bleed. Überlauf bricht den Export hart ab (`page_overflow`).
+- **classic**: bisheriges v1-Layout (Playwright-Header/Footer, 16/14mm).
+- Umschalten je Draft: `branding.layout`. Details:
+  `docs/master-instructions-reconciliation.md`.
+
 ## Prototyp (Phase 1B)
 
 - **Start:** `.\.venv\Scripts\python.exe run_app.py` → http://127.0.0.1:8765
